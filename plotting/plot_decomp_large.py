@@ -13,7 +13,7 @@ import os
 import re
 from collections import defaultdict
 
-from plot_decomp_scaling import COLOR, RESULTS, svg, text, write
+from plot_decomp_scaling import COLOR, RESULTS, panel, series, svg, text, write
 
 
 def perf(name):
@@ -101,7 +101,41 @@ def fig_2n():
     write("decomp_large_2n.svg", svg(1160, 490, "Slab vs pencil vs cube, NumPy MPI\nN = 400, 600 · 2 nodes · 24, 48 ranks · ranks spread over the four sockets · 30 iterations", s))
 
 
+def load_n(name, n):
+    """{(kind, ranks): [mlups]} for one problem size."""
+    d = defaultdict(list)
+    with open(os.path.join(RESULTS, name)) as fh:
+        for row in csv.DictReader(fh):
+            if int(row["N"]) == n:
+                d[(row["impl"].split("-")[1], int(row["ranks"]))].append(float(row["mlups"]))
+    return d
+
+
+def fig_placement_large():
+    """One panel per N: solid = map-by core, dashed = map-by socket, per layout."""
+    core, sock = "mpi_placement_large_core.csv", "mpi_placement_large_socket.csv"
+    body, top = [], 0
+    for k, n in enumerate((400, 600)):
+        curves = []
+        for kind in COLOR:
+            for label, name, dash in (("map-by core", core, ""), ("map-by socket", sock, "7 4")):
+                pts = series(load_n(name, n), kind)
+                if pts:
+                    curves.append((f"{kind}, {label}", COLOR[kind], dash, pts))
+        top = max(top, max(m for *_, pts in curves for _, _, _, m in pts) * 1.1)
+        body.append((n, curves))
+    out = []
+    for k, (n, curves) in enumerate(body):
+        out += panel(90 + k * 560, 80, 450, 340, [4, 8, 12, 16], top, "number of ranks P",
+                     "performance [Mlup/s]", curves, f"N = {n}")
+    write("decomp_placement_large.svg", svg(1160, 480,
+          "Rank placement, NumPy MPI: map-by core vs map-by socket\n"
+          "N = 400, 600 · 1 node · 4–16 ranks · solid = core, dashed = socket · slab P×1×1, pencil 2×2×1…4×4×1, cube 2×2×2…4×2×2 · 30 iterations", out))
+
+
 if __name__ == "__main__":
+    if os.path.exists(os.path.join(RESULTS, "mpi_placement_large_socket.csv")):
+        fig_placement_large()
     if os.path.exists(os.path.join(RESULTS, "mpi_large_node.csv")):
         fig_node()
     if os.path.exists(os.path.join(RESULTS, "mpi_large_2n.csv")):

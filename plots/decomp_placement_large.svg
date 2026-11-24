@@ -1,0 +1,179 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1160 504' width='1160' height='504'>
+<rect width='1160' height='504' fill='white'/>
+<text x='580.0' y='30.0' font-size='18' text-anchor='middle' font-weight='bold' fill='#222' font-family='Helvetica, Arial, sans-serif' >Rank placement, NumPy MPI: map-by core vs map-by socket</text>
+<text x='580.0' y='52.0' font-size='14' text-anchor='middle' font-weight='normal' fill='#444' font-family='Helvetica, Arial, sans-serif' >N = 400, 600 · 1 node · 4–16 ranks · solid = core, dashed = socket · slab P×1×1, pencil 2×2×1…4×4×1, cube 2×2×2…4×2×2 · 30 iterations</text>
+<g transform='translate(0,24)'>
+<text x='315.0' y='66.0' font-size='14' text-anchor='middle' font-weight='bold' fill='#222' font-family='Helvetica, Arial, sans-serif' >N = 400</text>
+<rect x='90' y='80' width='450' height='340' fill='none' stroke='#888'/>
+<line x1='90' y1='420.0' x2='540' y2='420.0' stroke='#e5e5e5'/>
+<text x='82.0' y='424.0' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >0</text>
+<line x1='90' y1='356.6' x2='540' y2='356.6' stroke='#e5e5e5'/>
+<text x='82.0' y='360.6' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >100</text>
+<line x1='90' y1='293.1' x2='540' y2='293.1' stroke='#e5e5e5'/>
+<text x='82.0' y='297.1' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >200</text>
+<line x1='90' y1='229.7' x2='540' y2='229.7' stroke='#e5e5e5'/>
+<text x='82.0' y='233.7' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >300</text>
+<line x1='90' y1='166.3' x2='540' y2='166.3' stroke='#e5e5e5'/>
+<text x='82.0' y='170.3' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >400</text>
+<line x1='90' y1='102.9' x2='540' y2='102.9' stroke='#e5e5e5'/>
+<text x='82.0' y='106.9' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >500</text>
+<line x1='90.0' y1='80' x2='90.0' y2='420' stroke='#f0f0f0'/>
+<text x='90.0' y='438.0' font-size='11' text-anchor='middle' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >4</text>
+<line x1='240.0' y1='80' x2='240.0' y2='420' stroke='#f0f0f0'/>
+<text x='240.0' y='438.0' font-size='11' text-anchor='middle' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >8</text>
+<line x1='390.0' y1='80' x2='390.0' y2='420' stroke='#f0f0f0'/>
+<text x='390.0' y='438.0' font-size='11' text-anchor='middle' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >12</text>
+<line x1='540.0' y1='80' x2='540.0' y2='420' stroke='#f0f0f0'/>
+<text x='540.0' y='438.0' font-size='11' text-anchor='middle' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >16</text>
+<text x='315.0' y='460.0' font-size='12' text-anchor='middle' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >number of ranks P</text>
+<text x='0.0' y='0.0' font-size='12' text-anchor='middle' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' transform='translate(38,250.0) rotate(-90)'>performance [Mlup/s]</text>
+<polyline points='90.0,317.5 240.0,274.2 390.0,266.3 540.0,216.1' fill='none' stroke='#1f77b4' stroke-width='2.4'/>
+<line x1='90.0' y1='317.7' x2='90.0' y2='317.3' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='90.0' cy='317.5' r='3.8' fill='#1f77b4'/>
+<line x1='240.0' y1='274.3' x2='240.0' y2='274.1' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='240.0' cy='274.2' r='3.8' fill='#1f77b4'/>
+<line x1='390.0' y1='266.6' x2='390.0' y2='266.1' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='390.0' cy='266.3' r='3.8' fill='#1f77b4'/>
+<line x1='540.0' y1='216.8' x2='540.0' y2='215.6' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='540.0' cy='216.1' r='3.8' fill='#1f77b4'/>
+<line x1='104' y1='98' x2='128' y2='98' stroke='#1f77b4' stroke-width='2.4'/>
+<text x='134.0' y='102.0' font-size='12' text-anchor='start' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >slab, map-by core</text>
+<polyline points='90.0,307.8 240.0,218.5 390.0,165.2 540.0,133.6' fill='none' stroke='#1f77b4' stroke-width='2.4' stroke-dasharray='7 4'/>
+<line x1='90.0' y1='308.8' x2='90.0' y2='307.2' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='90.0' cy='307.8' r='3.8' fill='#1f77b4'/>
+<line x1='240.0' y1='219.1' x2='240.0' y2='218.2' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='240.0' cy='218.5' r='3.8' fill='#1f77b4'/>
+<line x1='390.0' y1='165.3' x2='390.0' y2='165.0' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='390.0' cy='165.2' r='3.8' fill='#1f77b4'/>
+<line x1='540.0' y1='134.2' x2='540.0' y2='133.0' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='540.0' cy='133.6' r='3.8' fill='#1f77b4'/>
+<line x1='104' y1='118' x2='128' y2='118' stroke='#1f77b4' stroke-width='2.4' stroke-dasharray='7 4'/>
+<text x='134.0' y='122.0' font-size='12' text-anchor='start' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >slab, map-by socket</text>
+<polyline points='90.0,317.1 240.0,273.9 390.0,265.6 540.0,204.9' fill='none' stroke='#ff7f0e' stroke-width='2.4'/>
+<line x1='90.0' y1='318.2' x2='90.0' y2='316.2' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='90.0' cy='317.1' r='3.8' fill='#ff7f0e'/>
+<line x1='240.0' y1='274.1' x2='240.0' y2='273.9' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='240.0' cy='273.9' r='3.8' fill='#ff7f0e'/>
+<line x1='390.0' y1='265.7' x2='390.0' y2='265.5' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='390.0' cy='265.6' r='3.8' fill='#ff7f0e'/>
+<line x1='540.0' y1='205.0' x2='540.0' y2='204.8' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='540.0' cy='204.9' r='3.8' fill='#ff7f0e'/>
+<line x1='104' y1='138' x2='128' y2='138' stroke='#ff7f0e' stroke-width='2.4'/>
+<text x='134.0' y='142.0' font-size='12' text-anchor='start' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >pencil, map-by core</text>
+<polyline points='90.0,306.8 240.0,215.2 390.0,159.1 540.0,111.2' fill='none' stroke='#ff7f0e' stroke-width='2.4' stroke-dasharray='7 4'/>
+<line x1='90.0' y1='306.9' x2='90.0' y2='306.8' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='90.0' cy='306.8' r='3.8' fill='#ff7f0e'/>
+<line x1='240.0' y1='216.5' x2='240.0' y2='214.2' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='240.0' cy='215.2' r='3.8' fill='#ff7f0e'/>
+<line x1='390.0' y1='159.3' x2='390.0' y2='159.0' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='390.0' cy='159.1' r='3.8' fill='#ff7f0e'/>
+<line x1='540.0' y1='111.4' x2='540.0' y2='110.9' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='540.0' cy='111.2' r='3.8' fill='#ff7f0e'/>
+<line x1='104' y1='158' x2='128' y2='158' stroke='#ff7f0e' stroke-width='2.4' stroke-dasharray='7 4'/>
+<text x='134.0' y='162.0' font-size='12' text-anchor='start' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >pencil, map-by socket</text>
+<polyline points='240.0,272.5 390.0,265.3 540.0,206.6' fill='none' stroke='#2ca02c' stroke-width='2.4'/>
+<line x1='240.0' y1='272.6' x2='240.0' y2='272.4' stroke='#2ca02c' stroke-width='1.5'/>
+<circle cx='240.0' cy='272.5' r='3.8' fill='#2ca02c'/>
+<line x1='390.0' y1='265.3' x2='390.0' y2='265.2' stroke='#2ca02c' stroke-width='1.5'/>
+<circle cx='390.0' cy='265.3' r='3.8' fill='#2ca02c'/>
+<line x1='540.0' y1='206.9' x2='540.0' y2='205.9' stroke='#2ca02c' stroke-width='1.5'/>
+<circle cx='540.0' cy='206.6' r='3.8' fill='#2ca02c'/>
+<line x1='104' y1='178' x2='128' y2='178' stroke='#2ca02c' stroke-width='2.4'/>
+<text x='134.0' y='182.0' font-size='12' text-anchor='start' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >cube, map-by core</text>
+<polyline points='240.0,215.2 390.0,158.7 540.0,112.6' fill='none' stroke='#2ca02c' stroke-width='2.4' stroke-dasharray='7 4'/>
+<line x1='240.0' y1='216.4' x2='240.0' y2='214.5' stroke='#2ca02c' stroke-width='1.5'/>
+<circle cx='240.0' cy='215.2' r='3.8' fill='#2ca02c'/>
+<line x1='390.0' y1='158.8' x2='390.0' y2='158.6' stroke='#2ca02c' stroke-width='1.5'/>
+<circle cx='390.0' cy='158.7' r='3.8' fill='#2ca02c'/>
+<line x1='540.0' y1='113.0' x2='540.0' y2='112.3' stroke='#2ca02c' stroke-width='1.5'/>
+<circle cx='540.0' cy='112.6' r='3.8' fill='#2ca02c'/>
+<line x1='104' y1='198' x2='128' y2='198' stroke='#2ca02c' stroke-width='2.4' stroke-dasharray='7 4'/>
+<text x='134.0' y='202.0' font-size='12' text-anchor='start' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >cube, map-by socket</text>
+<text x='875.0' y='66.0' font-size='14' text-anchor='middle' font-weight='bold' fill='#222' font-family='Helvetica, Arial, sans-serif' >N = 600</text>
+<rect x='650' y='80' width='450' height='340' fill='none' stroke='#888'/>
+<line x1='650' y1='420.0' x2='1100' y2='420.0' stroke='#e5e5e5'/>
+<text x='642.0' y='424.0' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >0</text>
+<line x1='650' y1='356.6' x2='1100' y2='356.6' stroke='#e5e5e5'/>
+<text x='642.0' y='360.6' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >100</text>
+<line x1='650' y1='293.1' x2='1100' y2='293.1' stroke='#e5e5e5'/>
+<text x='642.0' y='297.1' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >200</text>
+<line x1='650' y1='229.7' x2='1100' y2='229.7' stroke='#e5e5e5'/>
+<text x='642.0' y='233.7' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >300</text>
+<line x1='650' y1='166.3' x2='1100' y2='166.3' stroke='#e5e5e5'/>
+<text x='642.0' y='170.3' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >400</text>
+<line x1='650' y1='102.9' x2='1100' y2='102.9' stroke='#e5e5e5'/>
+<text x='642.0' y='106.9' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >500</text>
+<line x1='650.0' y1='80' x2='650.0' y2='420' stroke='#f0f0f0'/>
+<text x='650.0' y='438.0' font-size='11' text-anchor='middle' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >4</text>
+<line x1='800.0' y1='80' x2='800.0' y2='420' stroke='#f0f0f0'/>
+<text x='800.0' y='438.0' font-size='11' text-anchor='middle' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >8</text>
+<line x1='950.0' y1='80' x2='950.0' y2='420' stroke='#f0f0f0'/>
+<text x='950.0' y='438.0' font-size='11' text-anchor='middle' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >12</text>
+<line x1='1100.0' y1='80' x2='1100.0' y2='420' stroke='#f0f0f0'/>
+<text x='1100.0' y='438.0' font-size='11' text-anchor='middle' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >16</text>
+<text x='875.0' y='460.0' font-size='12' text-anchor='middle' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >number of ranks P</text>
+<text x='0.0' y='0.0' font-size='12' text-anchor='middle' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' transform='translate(598,250.0) rotate(-90)'>performance [Mlup/s]</text>
+<polyline points='650.0,316.2 800.0,272.8 950.0,266.4 1100.0,216.2' fill='none' stroke='#1f77b4' stroke-width='2.4'/>
+<line x1='650.0' y1='316.8' x2='650.0' y2='315.9' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='650.0' cy='316.2' r='3.8' fill='#1f77b4'/>
+<line x1='800.0' y1='272.9' x2='800.0' y2='272.7' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='800.0' cy='272.8' r='3.8' fill='#1f77b4'/>
+<line x1='950.0' y1='266.5' x2='950.0' y2='266.3' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='950.0' cy='266.4' r='3.8' fill='#1f77b4'/>
+<line x1='1100.0' y1='216.2' x2='1100.0' y2='216.1' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='1100.0' cy='216.2' r='3.8' fill='#1f77b4'/>
+<line x1='664' y1='98' x2='688' y2='98' stroke='#1f77b4' stroke-width='2.4'/>
+<text x='694.0' y='102.0' font-size='12' text-anchor='start' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >slab, map-by core</text>
+<polyline points='650.0,306.6 800.0,213.8 950.0,157.6 1100.0,131.9' fill='none' stroke='#1f77b4' stroke-width='2.4' stroke-dasharray='7 4'/>
+<line x1='650.0' y1='307.0' x2='650.0' y2='306.0' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='650.0' cy='306.6' r='3.8' fill='#1f77b4'/>
+<line x1='800.0' y1='214.3' x2='800.0' y2='213.2' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='800.0' cy='213.8' r='3.8' fill='#1f77b4'/>
+<line x1='950.0' y1='158.1' x2='950.0' y2='157.0' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='950.0' cy='157.6' r='3.8' fill='#1f77b4'/>
+<line x1='1100.0' y1='132.1' x2='1100.0' y2='131.8' stroke='#1f77b4' stroke-width='1.5'/>
+<circle cx='1100.0' cy='131.9' r='3.8' fill='#1f77b4'/>
+<line x1='664' y1='118' x2='688' y2='118' stroke='#1f77b4' stroke-width='2.4' stroke-dasharray='7 4'/>
+<text x='694.0' y='122.0' font-size='12' text-anchor='start' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >slab, map-by socket</text>
+<polyline points='650.0,315.8 800.0,272.9 950.0,266.2 1100.0,215.1' fill='none' stroke='#ff7f0e' stroke-width='2.4'/>
+<line x1='650.0' y1='316.0' x2='650.0' y2='315.7' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='650.0' cy='315.8' r='3.8' fill='#ff7f0e'/>
+<line x1='800.0' y1='273.0' x2='800.0' y2='272.7' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='800.0' cy='272.9' r='3.8' fill='#ff7f0e'/>
+<line x1='950.0' y1='266.3' x2='950.0' y2='266.0' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='950.0' cy='266.2' r='3.8' fill='#ff7f0e'/>
+<line x1='1100.0' y1='215.1' x2='1100.0' y2='215.0' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='1100.0' cy='215.1' r='3.8' fill='#ff7f0e'/>
+<line x1='664' y1='138' x2='688' y2='138' stroke='#ff7f0e' stroke-width='2.4'/>
+<text x='694.0' y='142.0' font-size='12' text-anchor='start' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >pencil, map-by core</text>
+<polyline points='650.0,305.5 800.0,214.6 950.0,156.3 1100.0,127.3' fill='none' stroke='#ff7f0e' stroke-width='2.4' stroke-dasharray='7 4'/>
+<line x1='650.0' y1='305.8' x2='650.0' y2='305.3' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='650.0' cy='305.5' r='3.8' fill='#ff7f0e'/>
+<line x1='800.0' y1='216.9' x2='800.0' y2='213.3' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='800.0' cy='214.6' r='3.8' fill='#ff7f0e'/>
+<line x1='950.0' y1='157.3' x2='950.0' y2='155.9' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='950.0' cy='156.3' r='3.8' fill='#ff7f0e'/>
+<line x1='1100.0' y1='127.6' x2='1100.0' y2='127.0' stroke='#ff7f0e' stroke-width='1.5'/>
+<circle cx='1100.0' cy='127.3' r='3.8' fill='#ff7f0e'/>
+<line x1='664' y1='158' x2='688' y2='158' stroke='#ff7f0e' stroke-width='2.4' stroke-dasharray='7 4'/>
+<text x='694.0' y='162.0' font-size='12' text-anchor='start' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >pencil, map-by socket</text>
+<polyline points='800.0,274.3 950.0,266.7 1100.0,216.2' fill='none' stroke='#2ca02c' stroke-width='2.4'/>
+<line x1='800.0' y1='274.6' x2='800.0' y2='274.2' stroke='#2ca02c' stroke-width='1.5'/>
+<circle cx='800.0' cy='274.3' r='3.8' fill='#2ca02c'/>
+<line x1='950.0' y1='267.0' x2='950.0' y2='266.5' stroke='#2ca02c' stroke-width='1.5'/>
+<circle cx='950.0' cy='266.7' r='3.8' fill='#2ca02c'/>
+<line x1='1100.0' y1='216.5' x2='1100.0' y2='215.8' stroke='#2ca02c' stroke-width='1.5'/>
+<circle cx='1100.0' cy='216.2' r='3.8' fill='#2ca02c'/>
+<line x1='664' y1='178' x2='688' y2='178' stroke='#2ca02c' stroke-width='2.4'/>
+<text x='694.0' y='182.0' font-size='12' text-anchor='start' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >cube, map-by core</text>
+<polyline points='800.0,213.7 950.0,158.3 1100.0,130.2' fill='none' stroke='#2ca02c' stroke-width='2.4' stroke-dasharray='7 4'/>
+<line x1='800.0' y1='214.1' x2='800.0' y2='213.0' stroke='#2ca02c' stroke-width='1.5'/>
+<circle cx='800.0' cy='213.7' r='3.8' fill='#2ca02c'/>
+<line x1='950.0' y1='158.6' x2='950.0' y2='158.2' stroke='#2ca02c' stroke-width='1.5'/>
+<circle cx='950.0' cy='158.3' r='3.8' fill='#2ca02c'/>
+<line x1='1100.0' y1='130.3' x2='1100.0' y2='130.0' stroke='#2ca02c' stroke-width='1.5'/>
+<circle cx='1100.0' cy='130.2' r='3.8' fill='#2ca02c'/>
+<line x1='664' y1='198' x2='688' y2='198' stroke='#2ca02c' stroke-width='2.4' stroke-dasharray='7 4'/>
+<text x='694.0' y='202.0' font-size='12' text-anchor='start' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >cube, map-by socket</text>
+</g>
+</svg>

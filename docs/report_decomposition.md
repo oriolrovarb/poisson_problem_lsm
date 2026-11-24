@@ -60,6 +60,22 @@ Single rank: 46.5 Mlup/s. At 24 ranks: slab 506, pencil 514, cube 517 Mlup/s, i.
 
 With `--map-by core`, 8 ranks sit on one socket and share its memory bandwidth; spreading them over both sockets gives about +50 % at P=8 and about +75 % at P=12 (same layouts, same code). This explains the plateau between 8 and 12 ranks in 4.1. At P=16 with socket mapping the slab is about 4 % behind pencil and cube (470 vs 490); otherwise the layouts are equal within about 1 %.
 
+The same experiment at larger sizes (`jobs/mpi_placement_large.sub`, 30 iterations, 3 repetitions, spread below 1 %):
+
+![Placement, large N](../plots/decomp_placement_large.svg)
+
+| N | P | map-by core | map-by socket | gain |
+|---|---|---|---|---|
+| 400 | 4 | 162 | 178 | +10 % |
+| 400 | 8 | 230 | 320-323 | +40 % |
+| 400 | 12 | 243 | 411-412 (slab 402) | +70 % |
+| 400 | 16 | 322-339 | 485-487 (slab 452) | +45 % |
+| 600 | 8 | 230-232 | 324-325 | +40 % |
+| 600 | 12 | 242-243 | 413-416 | +70 % |
+| 600 | 16 | 321-323 | 454-461 | +40 % |
+
+The effect is the same at N=400 and N=600 as at N=200, so it does not depend on the problem size, and with core mapping the plateau at P=8-12 (230 to 243 Mlup/s) is again visible. At N=400 and P=16 the slab with socket mapping is 7 % behind pencil and cube (452 against 487); at N=600 all three layouts are within 2 %.
+
 ### 4.3 Two nodes, ranks spread evenly over the four sockets
 
 Two nodes (2 x 24 cores), 6 ranks per socket at P=24 and 12 per socket at P=48 (`jobs/mpi_socket2n.sub`).
@@ -149,6 +165,7 @@ bsub < jobs/mpi_decomp.sub      # one node, slab/pencil/cube, core mapping   -> 
 bsub < jobs/mpi_placement.sub   # core vs socket mapping                     -> results/mpi_placement_*.csv
 bsub < jobs/mpi_multinode.sub   # two nodes, mapping per node (preliminary)  -> results/mpi_multinode.csv
 bsub < jobs/mpi_socket2n.sub    # two nodes, spread over sockets, rank times -> results/mpi_socket2n*.csv
+bsub < jobs/mpi_placement_large.sub  # N=400/600, core vs socket mapping        -> results/mpi_placement_large_*.csv
 bsub < jobs/mpi_large_base.sub  # N=400/600, one rank (baseline)              -> results/mpi_large_base.csv
 bsub < jobs/mpi_large_node.sub  # N=400/600, one node, socket mapping          -> results/mpi_large_node*.csv
 bsub < jobs/mpi_large_2n.sub    # N=400/600, two nodes, spread over sockets    -> results/mpi_large_2n*.csv
