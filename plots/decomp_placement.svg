@@ -1,9 +1,9 @@
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 740 504' width='740' height='504'>
 <rect width='740' height='504' fill='white'/>
 <text x='370.0' y='30.0' font-size='18' text-anchor='middle' font-weight='bold' fill='#222' font-family='Helvetica, Arial, sans-serif' >Rank placement, NumPy MPI: map-by core vs map-by socket</text>
-<text x='370.0' y='52.0' font-size='14' text-anchor='middle' font-weight='normal' fill='#444' font-family='Helvetica, Arial, sans-serif' >N = 200 · 1 node · 1–24 ranks · slab / pencil / cube</text>
+<text x='370.0' y='52.0' font-size='14' text-anchor='middle' font-weight='normal' fill='#444' font-family='Helvetica, Arial, sans-serif' >N = 200 · 1 node · 4–16 ranks · slab P×1×1, pencil 2×2×1…4×4×1, cube 2×2×2…4×2×2</text>
 <g transform='translate(0,24)'>
-<text x='370.0' y='66.0' font-size='14' text-anchor='middle' font-weight='bold' fill='#222' font-family='Helvetica, Arial, sans-serif' >Rank placement: solid = core, dashed = socket</text>
+<text x='370.0' y='66.0' font-size='14' text-anchor='middle' font-weight='bold' fill='#222' font-family='Helvetica, Arial, sans-serif' >solid = map-by core, dashed = map-by socket</text>
 <rect x='90' y='80' width='560' height='340' fill='none' stroke='#888'/>
 <line x1='90' y1='420.0' x2='650' y2='420.0' stroke='#e5e5e5'/>
 <text x='82.0' y='424.0' font-size='11' text-anchor='end' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >0</text>
@@ -26,7 +26,7 @@
 <line x1='650.0' y1='80' x2='650.0' y2='420' stroke='#f0f0f0'/>
 <text x='650.0' y='438.0' font-size='11' text-anchor='middle' font-weight='normal' fill='#555' font-family='Helvetica, Arial, sans-serif' >16</text>
 <text x='370.0' y='460.0' font-size='12' text-anchor='middle' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' >number of ranks P</text>
-<text x='0.0' y='0.0' font-size='12' text-anchor='middle' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' transform='translate(38,250.0) rotate(-90)'>Mlup/s</text>
+<text x='0.0' y='0.0' font-size='12' text-anchor='middle' font-weight='normal' fill='#222' font-family='Helvetica, Arial, sans-serif' transform='translate(38,250.0) rotate(-90)'>performance [Mlup/s]</text>
 <polyline points='90.0,303.7 276.7,266.2 463.3,260.4 650.0,210.6' fill='none' stroke='#1f77b4' stroke-width='2.4'/>
 <line x1='90.0' y1='304.0' x2='90.0' y2='303.0' stroke='#1f77b4' stroke-width='1.5'/>
 <circle cx='90.0' cy='303.7' r='3.8' fill='#1f77b4'/>

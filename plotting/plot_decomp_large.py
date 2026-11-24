@@ -36,8 +36,12 @@ def comm_share():
     return out
 
 
-def bars(s, x0, y0, w, h, groups, value, top, step, ylabel, title, fmt="{:.0f}", errs=None):
-    """Grouped bar panel. groups = [(label, key_prefix)], bars per kind."""
+DIMS = {8: ("8×1×1", "4×2×1", "2×2×2"), 12: ("12×1×1", "4×3×1", "3×2×2"),
+        24: ("24×1×1", "6×4×1", "4×3×2"), 48: ("48×1×1", "8×6×1", "4×4×3")}
+
+
+def bars(s, x0, y0, w, h, groups, value, top, step, ylabel, title, fmt="{:.0f}"):
+    """Grouped bar panel. groups = [(label, (N, P))], one bar per layout; the process grid is written under each bar."""
     s.append(f"<rect x='{x0}' y='{y0}' width='{w}' height='{h}' fill='none' stroke='#888'/>")
     v = 0.0
     while v <= top + 1e-9:
@@ -50,13 +54,15 @@ def bars(s, x0, y0, w, h, groups, value, top, step, ylabel, title, fmt="{:.0f}",
     gw = w / len(groups)
     for g, (label, key) in enumerate(groups):
         s.append(text(x0 + gw * (g + 0.5), y0 + h + 22, label, 12))
+        for j, kind in enumerate(COLOR):          # process grid of each layout, one line each
+            s.append(text(x0 + gw * (g + 0.5), y0 + h + 38 + 13 * j, f"{kind} {DIMS[key[1]][j]}", 10, fill=COLOR[kind]))
         for j, kind in enumerate(COLOR):
+            bw = gw * 0.22
+            bx = x0 + gw * g + gw * 0.12 + j * gw * 0.26
             val = value(key + (kind,))
             if val is None:
                 continue
             m, lo, hi = val
-            bw = gw * 0.22
-            bx = x0 + gw * g + gw * 0.12 + j * gw * 0.26
             bh = m / top * h
             s.append(f"<rect x='{bx:.1f}' y='{y0 + h - bh:.1f}' width='{bw:.1f}' height='{bh:.1f}' fill='{COLOR[kind]}'/>")
             if hi > lo:
@@ -77,22 +83,22 @@ def stats(d):
 
 def fig_node():
     d = stats(perf("mpi_large_node.csv"))
-    groups = [(f"N={N}, P={P}", (N, P)) for N in (400, 600) for P in (8, 12, 24)]
+    groups = [(f"N = {N} · {P} ranks", (N, P)) for N in (400, 600) for P in (8, 12, 24)]
     s = []
-    bars(s, 90, 80, 1000, 320, groups, d, 700, 100, "Mlup/s", "One node, ranks spread over both sockets")
-    write("decomp_large_node.svg", svg(1160, 470, "Slab vs pencil vs cube on one node, large N (30 iterations)", s))
+    bars(s, 90, 80, 1000, 320, groups, d, 700, 100, "performance [Mlup/s]", "Performance, mean of 3 runs (line = min..max)")
+    write("decomp_large_node.svg", svg(1160, 490, "Slab vs pencil vs cube, NumPy MPI\nN = 400, 600 · 1 node · 8–24 ranks · ranks spread over both sockets · 30 iterations", s))
 
 
 def fig_2n():
     d = stats(perf("mpi_large_2n.csv"))
     share = comm_share()
-    groups = [(f"N={N}, P={P}", (N, P)) for N in (400, 600) for P in (24, 48)]
+    groups = [(f"N = {N} · {P} ranks", (N, P)) for N in (400, 600) for P in (24, 48)]
     s = []
-    bars(s, 90, 80, 450, 320, groups, d, 1400, 200, "Mlup/s", "Performance")
+    bars(s, 90, 80, 450, 320, groups, d, 1400, 200, "performance [Mlup/s]", "Performance, mean of 3 runs (line = min..max)")
     bars(s, 640, 80, 450, 320, groups,
          lambda k: (share[k], share[k], share[k]) if k in share else None,
-         20, 5, "communication share of the time [%]", "Share of time spent communicating", fmt="{:.0f}%")
-    write("decomp_large_2n.svg", svg(1160, 470, "Two nodes, ranks spread over the four sockets, large N", s))
+         20, 5, "communication share of time [%]", "Share of time spent communicating", fmt="{:.0f}%")
+    write("decomp_large_2n.svg", svg(1160, 490, "Slab vs pencil vs cube, NumPy MPI\nN = 400, 600 · 2 nodes · 24, 48 ranks · ranks spread over the four sockets · 30 iterations", s))
 
 
 if __name__ == "__main__":

@@ -128,9 +128,9 @@ def fig_placement(core, sock):
             if pts:
                 curves.append((f"{kind}, {name.split(' (')[0]}", COLOR[kind], dash, pts))
     top = max(m for *_, pts in curves for _, _, _, m in pts) * 1.1
-    body = panel(90, 80, 560, 340, Ps, top, "number of ranks P", "Mlup/s", curves,
-                 "Rank placement: solid = core, dashed = socket")
-    write("decomp_placement.svg", svg(740, 480, "Rank placement, NumPy MPI: map-by core vs map-by socket\nN = 200 · 1 node · 1–24 ranks · slab / pencil / cube", body))
+    body = panel(90, 80, 560, 340, Ps, top, "number of ranks P", "performance [Mlup/s]", curves,
+                 "solid = map-by core, dashed = map-by socket")
+    write("decomp_placement.svg", svg(740, 480, "Rank placement, NumPy MPI: map-by core vs map-by socket\nN = 200 · 1 node · 4–16 ranks · slab P×1×1, pencil 2×2×1…4×4×1, cube 2×2×2…4×2×2", body))
 
 
 def fig_multinode(one, multi):
