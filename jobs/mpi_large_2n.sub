@@ -1,0 +1,44 @@
+#BSUB -J poisson_l2n
+#BSUB -q hpcintro
+#BSUB -W 1:00
+#BSUB -M 8GB
+#BSUB -n 48
+#BSUB -R "span[ptile=24]"
+#BSUB -o jobs/output/poisson_l2n_%J.out
+#BSUB -e jobs/output/poisson_l2n_%J.err
+
+# Submit from the repo folder:  bsub < jobs/mpi_large_2n.sub
+# Slab / pencil / cube on TWO nodes (4 sockets) at large N (400, 600), ranks spread evenly
+# over the sockets, per-rank compute/communication times for repetition 1.
+# Same cases as mpi_socket2n.sub, with larger N and 30 iterations.
+
+module load matplotlib/3.10.3-numpy-2.3.1-python-3.12.11 >& /dev/null
+module load mpi4py/4.0.3-python-3.12.11-openmpi-5.0.8 >& /dev/null
+
+lscpu | grep -E "Model name|Socket"
+echo "hosts: $LSB_HOSTS" | tr ' ' '\n' | sort | uniq -c
+
+ITER=30
+REPS=3
+
+# name:dims:ranks per socket
+CASES="
+slab:24x1x1:6 pencil:6x4x1:6 cube:4x3x2:6
+slab:48x1x1:12 pencil:8x6x1:12 cube:4x4x3:12
+"
+
+for N in 400 600; do
+    for C in $CASES; do
+        NAME=${C%%:*}; R=${C#*:}
+        DIMS=$(echo ${R%%:*} | tr x ' ')
+        PPS=${R#*:}
+        NP=$(echo $DIMS | awk '{print $1*$2*$3}')
+        for REP in $(seq $REPS); do
+            RANKCSV=""
+            [ $REP -eq 1 ] && RANKCSV="--rank-csv results/mpi_large_2n_ranks_${NAME}_P${NP}_N${N}.csv"
+            mpirun -n $NP --map-by ppr:$PPS:socket --bind-to core --report-bindings \
+                python3 main_mpi_cart.py -N $N --max-iter $ITER --tol 0 \
+                --dims $DIMS --csv results/mpi_large_2n.csv $RANKCSV
+        done
+    done
+done

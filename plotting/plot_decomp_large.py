@@ -1,0 +1,102 @@
+"""Large-N comparison of slab / pencil / cube (N = 400, 600). Plain Python, writes SVG.
+
+    python3 plotting/plot_decomp_large.py
+
+Reads  results/mpi_large_node.csv, mpi_large_2n.csv, mpi_large_2n_ranks_*.csv
+Writes plots/decomp_large_node.svg  (one node, P = 8, 12, 24)
+       plots/decomp_large_2n.svg    (two nodes, P = 24, 48: Mlup/s and communication share)
+Bars: mean of the repetitions, thin line = min..max.
+"""
+import csv
+import glob
+import os
+import re
+from collections import defaultdict
+
+from plot_decomp_scaling import COLOR, RESULTS, svg, text, write
+
+
+def perf(name):
+    d = defaultdict(list)
+    with open(os.path.join(RESULTS, name)) as fh:
+        for row in csv.DictReader(fh):
+            d[(int(row["N"]), int(row["ranks"]), row["impl"].split("-")[1])].append(float(row["mlups"]))
+    return d
+
+
+def comm_share():
+    """{(N, P, kind): comm / (compute + comm)} from the per-rank files (first repetition)."""
+    out = {}
+    for f in glob.glob(os.path.join(RESULTS, "mpi_large_2n_ranks_*.csv")):
+        kind, P, N = re.search(r"ranks_(\w+?)_P(\d+)_N(\d+)", f).groups()
+        rows = list(csv.DictReader(open(f)))
+        c = sum(float(r["compute_s"]) for r in rows) / len(rows)
+        m = sum(float(r["comm_s"]) for r in rows) / len(rows)
+        out[(int(N), int(P), kind)] = 100 * m / (c + m)
+    return out
+
+
+def bars(s, x0, y0, w, h, groups, value, top, step, ylabel, title, fmt="{:.0f}", errs=None):
+    """Grouped bar panel. groups = [(label, key_prefix)], bars per kind."""
+    s.append(f"<rect x='{x0}' y='{y0}' width='{w}' height='{h}' fill='none' stroke='#888'/>")
+    v = 0.0
+    while v <= top + 1e-9:
+        yy = y0 + h - v / top * h
+        s.append(f"<line x1='{x0}' y1='{yy:.1f}' x2='{x0 + w}' y2='{yy:.1f}' stroke='#e5e5e5'/>")
+        s.append(text(x0 - 8, yy + 4, f"{v:g}", 11, anchor="end", fill="#555"))
+        v += step
+    s.append(text(0, 0, ylabel, 12, extra=f"transform='translate({x0 - 56},{y0 + h / 2}) rotate(-90)'"))
+    s.append(text(x0 + w / 2, y0 - 14, title, 14, weight="bold"))
+    gw = w / len(groups)
+    for g, (label, key) in enumerate(groups):
+        s.append(text(x0 + gw * (g + 0.5), y0 + h + 22, label, 12))
+        for j, kind in enumerate(COLOR):
+            val = value(key + (kind,))
+            if val is None:
+                continue
+            m, lo, hi = val
+            bw = gw * 0.22
+            bx = x0 + gw * g + gw * 0.12 + j * gw * 0.26
+            bh = m / top * h
+            s.append(f"<rect x='{bx:.1f}' y='{y0 + h - bh:.1f}' width='{bw:.1f}' height='{bh:.1f}' fill='{COLOR[kind]}'/>")
+            if hi > lo:
+                s.append(f"<line x1='{bx + bw / 2:.1f}' y1='{y0 + h - lo / top * h:.1f}' x2='{bx + bw / 2:.1f}' "
+                         f"y2='{y0 + h - hi / top * h:.1f}' stroke='#222' stroke-width='1.5'/>")
+            s.append(text(bx + bw / 2, y0 + h - bh - 8, fmt.format(m), 11))
+    for j, kind in enumerate(COLOR):
+        s.append(f"<rect x='{x0 + 14 + j * 90}' y='{y0 + 10}' width='14' height='14' fill='{COLOR[kind]}'/>")
+        s.append(text(x0 + 34 + j * 90, y0 + 22, kind, 12, anchor="start"))
+
+
+def stats(d):
+    def f(key):
+        v = d.get(key)
+        return (sum(v) / len(v), min(v), max(v)) if v else None
+    return f
+
+
+def fig_node():
+    d = stats(perf("mpi_large_node.csv"))
+    groups = [(f"N={N}, P={P}", (N, P)) for N in (400, 600) for P in (8, 12, 24)]
+    s = []
+    bars(s, 90, 80, 1000, 320, groups, d, 700, 100, "Mlup/s", "One node, ranks spread over both sockets")
+    write("decomp_large_node.svg", svg(1160, 470, "Slab vs pencil vs cube on one node, large N (30 iterations)", s))
+
+
+def fig_2n():
+    d = stats(perf("mpi_large_2n.csv"))
+    share = comm_share()
+    groups = [(f"N={N}, P={P}", (N, P)) for N in (400, 600) for P in (24, 48)]
+    s = []
+    bars(s, 90, 80, 450, 320, groups, d, 1400, 200, "Mlup/s", "Performance")
+    bars(s, 640, 80, 450, 320, groups,
+         lambda k: (share[k], share[k], share[k]) if k in share else None,
+         20, 5, "communication share of the time [%]", "Share of time spent communicating", fmt="{:.0f}%")
+    write("decomp_large_2n.svg", svg(1160, 470, "Two nodes, ranks spread over the four sockets, large N", s))
+
+
+if __name__ == "__main__":
+    if os.path.exists(os.path.join(RESULTS, "mpi_large_node.csv")):
+        fig_node()
+    if os.path.exists(os.path.join(RESULTS, "mpi_large_2n.csv")):
+        fig_2n()
