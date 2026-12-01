@@ -37,7 +37,7 @@ Hypotheses:
 
 ## 3. Correctness
 
-The result must not depend on the layout. For N=30 all layouts give 680 iterations and max error 3.42e-03, and for N=31 (not divisible by most process grids) 724 iterations and 3.22e-03, identical to the sequential and the slab solver. Tested: 1x1x1, 6x1x1, 2x3x1, 3x2x1, 1x2x3, 2x2x3, 2x2x2, 1x1x4. A separate halo-exchange test checked every ghost value for several grids including uneven splits. In all timing runs (100 iterations, not converged) the max error is identical across layouts (0.952).
+The result must not depend on the program or the layout. `jobs/correctness.sub` runs every NumPy implementation to convergence (tol 1e-6) for N=30 and N=31 (N=31 is not divisible by most process grids, so it tests uneven splits): `main_mpi.py`, `mpi_nonblocking.py` and `mpi_nonblocking_improved.py` with 2 and 4 ranks, and `main_mpi_cart.py` with the grids 1x1x1, 4x1x1, 1x4x1, 1x1x4, 2x3x1, 3x1x2, 2x2x2, 3x2x2 and 4x3x2. `tests/check_correctness.py` compares each run with the sequential solver: all 32 runs need the same number of iterations (680 for N=30, 724 for N=31) and give the same final ||du||_2 and max error (3.416452e-03 and 3.218168e-03) to at least 7 significant digits (`results/correctness.csv`). A separate halo-exchange test checked every ghost value for several grids including uneven splits. In all timing runs (100 iterations, not converged) the max error is identical across layouts (0.952).
 
 ## 4. Results
 

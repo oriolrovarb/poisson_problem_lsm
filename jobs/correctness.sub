@@ -1,0 +1,60 @@
+#BSUB -J poisson_correct
+#BSUB -q hpcintro
+#BSUB -W 0:30
+#BSUB -M 2GB
+#BSUB -n 24
+#BSUB -R "span[hosts=1]"
+#BSUB -o jobs/output/poisson_correct_%J.out
+#BSUB -e jobs/output/poisson_correct_%J.err
+
+# Submit from the repo folder:  bsub < jobs/correctness.sub
+# Correctness of every implementation against the sequential NumPy solver.
+# Every program runs to convergence (default --tol 1e-6) for N=30 and N=31; N=31 is not
+# divisible by most process grids, so it also tests uneven splits. The result must not
+# depend on the program or the decomposition: same iteration count, same final ||du||_2
+# and same max error. Check with:  python3 tests/check_correctness.py
+# Output: results/correctness.csv (one row per run, with the program and process grid).
+
+module load matplotlib/3.10.3-numpy-2.3.1-python-3.12.11 >& /dev/null
+module load mpi4py/4.0.3-python-3.12.11-openmpi-5.0.8 >& /dev/null
+
+OUT=results/correctness.csv
+rm -f $OUT
+TMP=$(mktemp)
+
+# run <program label> <process grid label> <command...>: append the row with two extra columns
+run() {
+    LABEL=$1; GRID=$2; shift 2
+    rm -f $TMP
+    "$@" --csv $TMP > /dev/null || echo "FAILED: $LABEL $GRID"
+    [ -f $OUT ] || echo "program,grid,$(head -1 $TMP)" > $OUT
+    [ -f $TMP ] && echo "$LABEL,$GRID,$(tail -1 $TMP)" >> $OUT
+}
+
+MPI="mpirun --bind-to core"
+
+for N in 30 31; do
+    # reference
+    run main_sequential.py         1x1x1 python3 main_sequential.py -N $N
+    run "main_sequential.py --numba" 1x1x1 python3 main_sequential.py -N $N --numba --threads 4
+
+    # slab programs (1D Cartesian communicator)
+    for P in 2 4; do
+        run main_mpi.py                 ${P}x1x1 $MPI -n $P python3 main_mpi.py -N $N
+        run mpi_nonblocking.py          ${P}x1x1 $MPI -n $P python3 mpi_nonblocking.py -N $N
+        run mpi_nonblocking_improved.py ${P}x1x1 $MPI -n $P python3 mpi_nonblocking_improved.py -N $N
+    done
+
+    # 3D Cartesian communicator: slab along each axis, pencils, cubes, uneven splits
+    for G in 1x1x1 4x1x1 1x4x1 1x1x4 2x3x1 3x1x2 2x2x2 3x2x2 4x3x2; do
+        DIMS=$(echo $G | tr x ' ')
+        P=$(echo $DIMS | awk '{print $1*$2*$3}')
+        run main_mpi_cart.py $G $MPI -n $P python3 main_mpi_cart.py -N $N --dims $DIMS
+    done
+
+    # hybrid MPI + Numba: 4 ranks x 2 threads
+    run "main_mpi_cart.py --numba" 2x2x1 mpirun -n 4 --map-by slot:PE=2 --bind-to core \
+        python3 main_mpi_cart.py -N $N --dims 2 2 1 --numba --threads 2
+done
+rm -f $TMP
+cat $OUT
