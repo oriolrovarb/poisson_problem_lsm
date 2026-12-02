@@ -1,0 +1,131 @@
+program,grid,impl,N,ranks,threads,iterations,max_iter,tol,check_every,time_s,mlups,gbs,final_diff,max_error
+main_sequential.py,1x1x1,numpy-seq,30,1,1,680,5000,1e-06,1,0.504620466963388,36.38377989399324,2.3285619132155677,9.98005167736716e-07,0.0034164517452821563
+main_sequential.py --numba,1x1x1,numba-seq,30,1,4,680,5000,1e-06,1,0.03128047101199627,586.9476835230141,37.5646517454729,9.980051677367158e-07,0.0034164517452821563
+main_mpi.py,2x1x1,mpi-slab,30,2,1,680,5000,1e-06,1,0.2644372220000001,69.43046769716858,4.443549932618789,9.980051677367158e-07,0.0034164517452821563
+mpi_nonblocking.py,2x1x1,mpi-slab,30,2,1,680,5000,1e-06,1,0.245976996,74.64112619702047,4.77703207660931,9.980051677367158e-07,0.0034164517452821563
+mpi_nonblocking_improved.py,2x1x1,mpi-slab,30,2,1,680,5000,1e-06,1,0.265803658,69.0735414935486,4.420706655587111,9.980051677367158e-07,0.0034164517452821563
+main_mpi.py,4x1x1,mpi-slab,30,4,1,680,5000,1e-06,1,0.18708475199999997,98.13734044985132,6.280789788790485,9.980051677367156e-07,0.0034164517452821563
+mpi_nonblocking.py,4x1x1,mpi-slab,30,4,1,680,5000,1e-06,1,0.161714342,113.53352938850655,7.2661458808644195,9.980051677367156e-07,0.0034164517452821563
+mpi_nonblocking_improved.py,4x1x1,mpi-slab,30,4,1,680,5000,1e-06,1,0.19319416099999998,95.03392806990685,6.082171396474038,9.980051677367156e-07,0.0034164517452821563
+main_mpi_cart.py,1x1x1,mpi-slab-1x1x1,30,1,1,680,5000,1e-06,1,0.5398315950000001,34.01060658555933,2.176678821475797,9.98005167736716e-07,0.0034164517452821563
+main_mpi_cart.py,4x1x1,mpi-slab-4x1x1,30,4,1,680,5000,1e-06,1,0.1972498009999999,93.0799418144914,5.95711627612745,9.980051677367156e-07,0.0034164517452821563
+main_mpi_cart.py,1x4x1,mpi-slab-1x4x1,30,4,1,680,5000,1e-06,1,0.18627357899999997,98.56470304894933,6.3081409951327565,9.980051677367156e-07,0.0034164517452821563
+main_mpi_cart.py,1x1x4,mpi-slab-1x1x4,30,4,1,680,5000,1e-06,1,0.23759766999999998,77.27348504722289,4.945503043022265,9.980051677367156e-07,0.0034164517452821563
+main_mpi_cart.py,2x3x1,mpi-pencil-2x3x1,30,6,1,680,5000,1e-06,1,0.15468779,118.69068657584417,7.596203940854027,9.980051677367154e-07,0.0034164517452821563
+main_mpi_cart.py,3x1x2,mpi-pencil-3x1x2,30,6,1,680,5000,1e-06,1,0.16315608299999995,112.53028181609389,7.201938036230009,9.980051677367154e-07,0.0034164517452821563
+main_mpi_cart.py,2x2x2,mpi-cube-2x2x2,30,8,1,680,5000,1e-06,1,0.15593242899999998,117.7433079042205,7.535571705870112,9.980051677367154e-07,0.0034164517452821563
+main_mpi_cart.py,3x2x2,mpi-cube-3x2x2,30,12,1,680,5000,1e-06,1,0.13690312899999996,134.1094256508922,8.583003241657101,9.980051677367154e-07,0.0034164517452821563
+main_mpi_cart.py,4x3x2,mpi-cube-4x3x2,30,24,1,680,5000,1e-06,1,0.14063254800000002,130.5529926116392,8.35539152714491,9.980051677367154e-07,0.0034164517452821563
+main_mpi_cart.py --numba,2x2x1,hybrid-pencil-2x2x1,30,4,2,680,5000,1e-06,1,0.074918399,245.06663576726993,15.684264689105275,9.980051677367162e-07,0.0034164517452821563
+main_sequential.py,1x1x1,numpy-seq,31,1,1,724,5000,1e-06,1,0.5964780529029667,36.160063048470164,2.3142440351020905,9.98085863467814e-07,0.0032181684130399013
+main_sequential.py --numba,1x1x1,numba-seq,31,1,4,724,5000,1e-06,1,0.03621475107502192,595.5773092383997,38.11694779125758,9.980858634678168e-07,0.0032181684130399013
+main_mpi.py,2x1x1,mpi-slab,31,2,1,724,5000,1e-06,1,0.326724545,66.01488725005342,4.224952784003419,9.980858634678132e-07,0.0032181684130399013
+mpi_nonblocking.py,2x1x1,mpi-slab,31,2,1,724,5000,1e-06,1,0.39975594,53.95463041774939,3.453096346735961,9.980858634678132e-07,0.0032181684130399013
+mpi_nonblocking_improved.py,2x1x1,mpi-slab,31,2,1,724,5000,1e-06,1,0.42992559500000005,50.16841111774236,3.210778311535511,9.980858634678132e-07,0.0032181684130399013
+main_mpi.py,4x1x1,mpi-slab,31,4,1,724,5000,1e-06,1,0.214931633,100.35137080077924,6.422487731249871,9.980858634678128e-07,0.0032181684130399013
+mpi_nonblocking.py,4x1x1,mpi-slab,31,4,1,724,5000,1e-06,1,0.177737773,121.3511547711358,7.766473905352691,9.980858634678128e-07,0.0032181684130399013
+mpi_nonblocking_improved.py,4x1x1,mpi-slab,31,4,1,724,5000,1e-06,1,0.21366510799999994,100.94621532683759,6.460557780917606,9.980858634678128e-07,0.0032181684130399013
+main_mpi_cart.py,1x1x1,mpi-slab-1x1x1,31,1,1,724,5000,1e-06,1,0.642983418,33.54469710445939,2.146860614685401,9.98085863467814e-07,0.0032181684130399013
+main_mpi_cart.py,4x1x1,mpi-slab-4x1x1,31,4,1,724,5000,1e-06,1,0.21399336400000002,100.79136846505202,6.450647581763329,9.980858634678128e-07,0.0032181684130399013
+main_mpi_cart.py,1x4x1,mpi-slab-1x4x1,31,4,1,724,5000,1e-06,1,0.209528486,102.93914880862548,6.588105523752031,9.98085863467813e-07,0.0032181684130399013
+main_mpi_cart.py,1x1x4,mpi-slab-1x1x4,31,4,1,724,5000,1e-06,1,0.274846985,78.47524323397617,5.022415566974475,9.98085863467813e-07,0.0032181684130399013
+main_mpi_cart.py,2x3x1,mpi-pencil-2x3x1,31,6,1,724,5000,1e-06,1,0.17152582800000005,125.74598386430756,8.047742967315683,9.98085863467813e-07,0.0032181684130399013
+main_mpi_cart.py,3x1x2,mpi-pencil-3x1x2,31,6,1,724,5000,1e-06,1,0.19800988299999994,108.92731046156926,6.971347869540433,9.98085863467813e-07,0.0032181684130399013
+main_mpi_cart.py,2x2x2,mpi-cube-2x2x2,31,8,1,724,5000,1e-06,1,0.17550876599999998,122.89234601535517,7.865110144982731,9.98085863467813e-07,0.0032181684130399013
+main_mpi_cart.py,3x2x2,mpi-cube-3x2x2,31,12,1,724,5000,1e-06,1,0.14532324700000004,148.41867660719137,9.498795302860248,9.98085863467813e-07,0.0032181684130399013
+main_mpi_cart.py,4x3x2,mpi-cube-4x3x2,31,24,1,724,5000,1e-06,1,0.15174796599999996,142.1349133602226,9.096634455054247,9.98085863467813e-07,0.0032181684130399013
+main_mpi_cart.py --numba,2x2x1,hybrid-pencil-2x2x1,31,4,2,724,5000,1e-06,1,0.08537336499999998,252.6394971077924,16.168927814898716,9.980858634678164e-07,0.0032181684130399013
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@hpc.dtu.dk>
+Subject: Job 30548604: <poisson_correct> in cluster <dcc> Done
+
+Job <poisson_correct> was submitted from host <hpclogin1> by user <s225786> in cluster <dcc> at Wed Dec  2 15:14:06 2026
+Job was executed on host(s) <24*n-62-21-47>, in queue <hpcintro>, as user <s225786> in cluster <dcc> at Wed Dec  2 15:14:08 2026
+</zhome/91/d/188852> was used as the home directory.
+</zhome/91/d/188852/poisson_problem_lsm> was used as the working directory.
+Started at Wed Dec  2 15:14:08 2026
+Terminated at Wed Dec  2 15:15:09 2026
+Results reported at Wed Dec  2 15:15:09 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#BSUB -J poisson_correct
+#BSUB -q hpcintro
+#BSUB -W 0:30
+#BSUB -M 2GB
+#BSUB -n 24
+#BSUB -R "span[hosts=1]"
+#BSUB -o jobs/output/poisson_correct_%J.out
+#BSUB -e jobs/output/poisson_correct_%J.err
+
+# Submit from the repo folder:  bsub < jobs/correctness.sub
+# Correctness of every implementation against the sequential NumPy solver.
+# Every program runs to convergence (default --tol 1e-6) for N=30 and N=31; N=31 is not
+# divisible by most process grids, so it also tests uneven splits. The result must not
+# depend on the program or the decomposition: same iteration count, same final ||du||_2
+# and same max error. Check with:  python3 tests/check_correctness.py
+# Output: results/correctness.csv (one row per run, with the program and process grid).
+
+module load matplotlib/3.10.3-numpy-2.3.1-python-3.12.11 >& /dev/null
+module load mpi4py/4.0.3-python-3.12.11-openmpi-5.0.8 >& /dev/null
+
+OUT=results/correctness.csv
+rm -f $OUT
+TMP=$(mktemp)
+
+# run <program label> <process grid label> <command...>: append the row with two extra columns
+run() {
+    LABEL=$1; GRID=$2; shift 2
+    rm -f $TMP
+    "$@" --csv $TMP > /dev/null || echo "FAILED: $LABEL $GRID"
+    [ -f $OUT ] || echo "program,grid,$(head -1 $TMP)" > $OUT
+    [ -f $TMP ] && echo "$LABEL,$GRID,$(tail -1 $TMP)" >> $OUT
+}
+
+MPI="mpirun --bind-to core"
+
+for N in 30 31; do
+    # reference
+    run main_sequential.py         1x1x1 python3 main_sequential.py -N $N
+    run "main_sequential.py --numba" 1x1x1 python3 main_sequential.py -N $N --numba --threads 4
+
+    # slab programs (1D Cartesian communicator)
+    for P in 2 4; do
+        run main_mpi.py                 ${P}x1x1 $MPI -n $P python3 main_mpi.py -N $N
+        run mpi_nonblocking.py          ${P}x1x1 $MPI -n $P python3 mpi_nonblocking.py -N $N
+        run mpi_nonblocking_improved.py ${P}x1x1 $MPI -n $P python3 mpi_nonblocking_improved.py -N $N
+    done
+
+    # 3D Cartesian communicator: slab along each axis, pencils, cubes, uneven splits
+    for G in 1x1x1 4x1x1 1x4x1 1x1x4 2x3x1 3x1x2 2x2x2 3x2x2 4x3x2; do
+        DIMS=$(echo $G | tr x ' ')
+
+(... more ...)
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   144.32 sec.
+    Max Memory :                                 46 MB
+    Average Memory :                             24.00 MB
+    Total Requested Memory :                     49152.00 MB
+    Delta Memory :                               49106.00 MB
+    Max Swap :                                   -
+    Max Processes :                              8
+    Max Threads :                                11
+    Run time :                                   61 sec.
+    Turnaround time :                            63 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <jobs/output/poisson_correct_30548604.err> for stderr output of this job.
+
