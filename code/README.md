@@ -34,8 +34,8 @@ Run `python3 main_sequential.py -h` for all options.
 |---------|------|--------------|
 | 2 Sequential baseline | `baseline.sub` | `plot_baseline.py` |
 | 3 MPI, strong scaling | `mpi_strong.sub` | `plot_scaling.py`, `plot_load_balance.py` |
-| 3.1 Placement | `mpi_profiling.sh` (mpiP) | |
-| 4 Non-blocking | `mpi_nonblock.sh`, `mpi_nonblock_improved.sh` | |
+| 3.1 Placement | `mpi_profiling.sh`, `job_1_robinhood.sh`, `job_2_balanced.sh`, `job_6_ptile` (mpiP) | |
+| 4 Non-blocking | `mpi_nonblock.sh`, `mpi_nonblock_improved.sh`, `compare_blocknonblock16.sh` | |
 | 5 Hybrid MPI + Numba | `size_test_numba.sub`, `warmup.sub`, `hybrid.sub`, `hybrid_n800.sub` | `plot_warmup.py`, `plot_warmup_vs_n.py`, `plot_hybrid.py results/hybrid_n800.csv` |
 | 6 Domain decomposition | `mpi_decomp.sub`, `mpi_multinode.sub`, `mpi_placement.sub`, `mpi_placement_large.sub`, `mpi_large_base.sub`, `mpi_large_node.sub`, `mpi_large_2n.sub`, `mpi_socket2n.sub` | `draw_decompositions.py`, `plot_decomp_scaling.py`, `plot_decomp_large.py` |
 | 6.3 Correctness | `correctness.sub` | `tests/check_correctness.py` |
