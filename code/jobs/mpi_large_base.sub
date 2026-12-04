@@ -1,0 +1,29 @@
+#BSUB -J poisson_lbase
+#BSUB -q hpcintro
+#BSUB -W 1:00
+#BSUB -M 16GB
+#BSUB -n 1
+#BSUB -R "span[hosts=1]"
+#BSUB -o jobs/output/poisson_lbase_%J.out
+#BSUB -e jobs/output/poisson_lbase_%J.err
+
+# Submit from the repo folder:  bsub < jobs/mpi_large_base.sub
+# Single-rank baseline T(1) for the large problem sizes (N=400, 600). One slot, but 16 GB
+# because N=600 needs several GB for u, u_old, f and the numpy temporaries.
+# 30 iterations only: Mlup/s does not depend on the iteration count, the runtime does.
+
+module load matplotlib/3.10.3-numpy-2.3.1-python-3.12.11 >& /dev/null
+module load mpi4py/4.0.3-python-3.12.11-openmpi-5.0.8 >& /dev/null
+
+lscpu | grep -E "Model name|Socket"
+free -g | head -2
+
+ITER=30
+REPS=3
+
+for N in 400 600; do
+    for REP in $(seq $REPS); do
+        mpirun -n 1 --bind-to core python3 main_mpi_cart.py -N $N --max-iter $ITER --tol 0 \
+            --dims 1 1 1 --csv results/mpi_large_base.csv
+    done
+done

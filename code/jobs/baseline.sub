@@ -1,0 +1,25 @@
+#BSUB -J poisson_seq
+#BSUB -q hpcintro
+#BSUB -W 1:00
+#BSUB -M 4GB
+#BSUB -n 1
+#BSUB -R "span[hosts=1]"
+#BSUB -o jobs/output/poisson_seq_%J.out
+#BSUB -e jobs/output/poisson_seq_%J.err
+
+# Submit from the repo folder:  bsub < jobs/baseline.sub
+
+# load the Python module
+module load matplotlib/3.10.3-numpy-2.3.1-python-3.12.11 >& /dev/null
+
+# CPU type, for the report
+lscpu | grep -E "Model name|cache"
+
+# parameters for the Jacobi program
+# TODO (WP1): choose ITER so the largest run takes at most 3-4 minutes
+ITER=100
+SIZES="10 15 20 25 30 40 50 70 90 100 110 120 130 150 200 300"
+
+for N in $SIZES; do
+    python3 main_sequential.py -N $N --max-iter $ITER --tol 0 --csv results/baseline.csv
+done

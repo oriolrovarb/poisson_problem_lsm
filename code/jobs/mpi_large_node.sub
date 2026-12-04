@@ -1,0 +1,41 @@
+#BSUB -J poisson_lnode
+#BSUB -q hpcintro
+#BSUB -W 1:00
+#BSUB -M 8GB
+#BSUB -n 24
+#BSUB -R "span[hosts=1]"
+#BSUB -o jobs/output/poisson_lnode_%J.out
+#BSUB -e jobs/output/poisson_lnode_%J.err
+
+# Submit from the repo folder:  bsub < jobs/mpi_large_node.sub
+# Slab / pencil / cube on ONE node at large N (400, 600), ranks spread over both sockets
+# (--map-by socket: the placement that was faster in results/mpi_placement_*.csv).
+
+module load matplotlib/3.10.3-numpy-2.3.1-python-3.12.11 >& /dev/null
+module load mpi4py/4.0.3-python-3.12.11-openmpi-5.0.8 >& /dev/null
+
+lscpu | grep -E "Model name|Socket"
+
+ITER=30
+REPS=3
+
+LAYOUTS="
+slab:8x1x1 pencil:4x2x1 cube:2x2x2
+slab:12x1x1 pencil:4x3x1 cube:3x2x2
+slab:24x1x1 pencil:6x4x1 cube:4x3x2
+"
+
+for N in 400 600; do
+    for L in $LAYOUTS; do
+        NAME=${L%%:*}
+        DIMS=$(echo ${L#*:} | tr x ' ')
+        NP=$(echo $DIMS | awk '{print $1*$2*$3}')
+        for REP in $(seq $REPS); do
+            RANKCSV=""
+            [ $REP -eq 1 ] && RANKCSV="--rank-csv results/mpi_large_node_ranks_${NAME}_N${N}.csv"
+            mpirun -n $NP --map-by socket --bind-to core python3 main_mpi_cart.py \
+                -N $N --max-iter $ITER --tol 0 --dims $DIMS \
+                --csv results/mpi_large_node.csv $RANKCSV
+        done
+    done
+done
